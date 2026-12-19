@@ -22,3 +22,12 @@
   var q=d.getElementById('pq');
   if(q)q.addEventListener('input',function(){var v=q.value.toLowerCase();d.querySelectorAll('[data-row]').forEach(function(r){r.style.display=r.textContent.toLowerCase().indexOf(v)>=0?'':'none'})});
 })();
+(function(){   /* 19.12: название в шапке не рвётся посреди слова — шрифт меньше, пока самое длинное слово не влезет */
+  var d=document;
+  function fit(){d.querySelectorAll('.logo b').forEach(function(b){
+    b.style.fontSize='';b.classList.remove('fitx');if(b.offsetParent===null)return;
+    var s=parseFloat(getComputedStyle(b).fontSize);
+    while(b.scrollWidth>b.clientWidth+1&&s>12){s-=.5;b.style.fontSize=s+'px'}
+    if(b.scrollWidth>b.clientWidth+1)b.classList.add('fitx')})}
+  fit();window.addEventListener('load',fit);window.addEventListener('resize',fit);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fit);
+})();

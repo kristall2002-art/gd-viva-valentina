@@ -47,7 +47,9 @@ details.acc summary .muted{font-weight:600;font-size:.95rem;margin-left:auto;mar
 }
 
 /* правки после проверки на ПК «Рязань» 25.11 */
-.logo{flex:0 1 auto;min-width:0}.logo b{display:block;max-width:100%;overflow-wrap:anywhere}
+.logo{flex:0 1 auto;min-width:0}.logo b{display:block;max-width:100%;overflow-wrap:normal;word-break:normal}
+/* 19.12: название в шапке не рвём посреди слова («Солнечны / й»): site.js уменьшает шрифт, пока слово не влезет; не влезло и на 12px — тогда перенос */
+.logo b.fitx{overflow-wrap:anywhere}
 .gtop h1{font-size:clamp(1.9rem,3.6vw,3rem)}
 .banner h1{font-size:clamp(1.8rem,3.4vw,2.7rem)}
 @media (max-width:1180px){body.sb .hgrid{grid-template-columns:minmax(0,1fr)}}
